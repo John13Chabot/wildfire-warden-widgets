@@ -88,7 +88,7 @@ export function initFire(root) {
       st.focusKey = k; tr.b = t + TC.after; st.T = Math.max(0, t - TC.lead);
     }
   }
-  const setPlay = (p) => { st.play = p; playBtn.innerHTML = p ? '&#10074;&#10074;' : '&#9654;'; playBtn.setAttribute('aria-label', p ? 'Pause' : 'Play'); };
+  const setPlay = (p) => { st.play = p; playBtn.innerHTML = p ? '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" style="vertical-align:-.125em"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg>' : '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" style="vertical-align:-.125em"><path d="M7 4.5v15l12.5-7.5z"/></svg>'; playBtn.setAttribute('aria-label', p ? 'Pause' : 'Play'); };
   const run = () => { if (st.T >= TL.TMAX) { st.T = 0; res.hidden = true; if (st.tour) st.tour.i = -1; } if (st.T === 0 && api.onRun) api.onRun(); st.ran = true; root.classList.add('is-run'); setPlay(true); };
   $('.wwh3f-go').addEventListener('click', run);
   playBtn.addEventListener('click', () => (st.play ? setPlay(false) : run()));
@@ -170,7 +170,7 @@ export function initFire(root) {
         const c = st.cut, show = st.ran && c && (st.cmp || s === 1);
         if (!show) { el.style.opacity = 0; return; }
         const S = st.sims[s], up = s ? st.up : new Set(), ign = S.ign[c.k] != null && S.ign[c.k] <= c.t + 4, held = !ign && up.has(c.k);
-        const txt = (up.has(c.k) ? CAP[c.k][1] : CAP[c.k][0]) + (c.p > 0.6 && ign ? ' <b class="x">&#10006;</b>' : c.p > 0.55 && held ? ' <b class="v">&#10003;</b>' : '');
+        const txt = (up.has(c.k) ? CAP[c.k][1] : CAP[c.k][0]) + (c.p > 0.6 && ign ? ' <b class="x">&#215;</b>' : c.p > 0.55 && held ? ' <b class="v">&#10003;</b>' : '');
         if (el._t !== txt) { el.innerHTML = txt; el._t = txt; }
         el.style.opacity = Math.min(1, Math.max(0, (c.p - 0.25) / 0.1)) * Math.min(1, Math.max(0, (1 - c.p) / 0.06));
       });

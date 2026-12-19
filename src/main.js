@@ -184,7 +184,7 @@ async function start(root, api) {
   // ---------- auto-tour: steps 1 -> 7 until the visitor takes over ----------
   let STEP = 7; const tour = { on: MODE === 'h' && !api.goTo, i: -1, t: 0, hold: false }, tourBtn = root.querySelector('.wwh3-tour'), progEl = root.querySelector('.wwh3-prog i');
   const pinRaw = api.pin;
-  const tourUI = () => { if (!tourBtn) return; tourBtn.textContent = tour.on ? 'Pause tour' : '\u25B6 Play tour'; tourBtn.setAttribute('aria-pressed', tour.on); root.classList.toggle('is-touring', tour.on); if (!tour.on) progEl.style.width = '0'; };
+  const tourUI = () => { if (!tourBtn) return; tourBtn.textContent = tour.on ? 'Pause tour' : 'Play tour'; tourBtn.setAttribute('aria-pressed', tour.on); root.classList.toggle('is-touring', tour.on); if (!tour.on) progEl.style.width = '0'; };
   const stopTour = () => { if (tour.on) { tour.on = false; tourUI(); } };
   const tourNext = () => { tour.i = (tour.i + 1) % H.length; tour.t = 0; pinRaw(tour.i); };
   api.pin = (i) => { stopTour(); pinRaw(i); };
